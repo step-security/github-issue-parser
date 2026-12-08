@@ -1,0 +1,22 @@
+# glob and minimatch are only pulled in transitively by jest (dev dependencies).
+# They are not in the production dependency tree and are not bundled into dist/index.js.
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob is a dev-only transitive dependency of jest; not bundled into dist/index.js"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "glob is a dev-only transitive dependency of jest; not bundled into dist/index.js"
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "glob is a dev-only transitive dependency of jest; not bundled into dist/index.js"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch is a dev-only transitive dependency of jest; not bundled into dist/index.js"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch is a dev-only transitive dependency of jest; not bundled into dist/index.js"

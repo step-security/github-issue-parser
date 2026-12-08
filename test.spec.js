@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { resolve as resolvePath } from "node:path";
+import { pathToFileURL } from "node:url";
 import { jest, it, expect, afterEach } from "@jest/globals";
 
 // keep tests hermetic: never call the real StepSecurity subscription API
@@ -7,12 +9,15 @@ const axiosMock = { post: axiosPost, isAxiosError: (e) => Boolean(e && e.isAxios
 jest.unstable_mockModule("axios", () => ({ default: axiosMock }));
 
 const { run } = await import("./index.js");
+// "#" in a specifier is parsed as a URL fragment, so import this fixture via a file URL
+const { default: paragraphConfusingHashesIssue } = await import(
+  pathToFileURL(resolvePath("fixtures/paragraph-confusing-####/issue.js")).href
+);
 
 import readmeExampleIssue from "./fixtures/readme-example/issue.js";
 import fullExampleIssue from "./fixtures/full-example/issue.js";
 import mismatchedParsingIssue from "./fixtures/mismatched-parsing/issue.js";
 import multipleParagraphsIssue from "./fixtures/multiple-paragraphs/issue.js";
-import paragraphConfusingHashesIssue from "./fixtures/paragraph-confusing-####/issue.js";
 import paragraphIgnoreCodeblockIssue from "./fixtures/paragraph-ignore-```/issue.js";
 import paragraphIgnoreCodeblockShIssue from "./fixtures/paragraph-ignore-```sh/issue.js";
 
